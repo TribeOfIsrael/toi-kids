@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: var(--font-fredoka), ui-rounded, "Comic Sans MS", system-ui, sans-serif;
+  --font-body: var(--font-nunito), ui-rounded, system-ui, sans-serif;
+
+  --color-ink: #2f2a3c;
+  --color-ink-soft: #6b6480;
+  --color-cream: #fff6ea;
+  --color-paper: #fffdf8;
+  --color-coral: #ff6b6b;
+  --color-tangerine: #ff9f45;
+  --color-sun: #ffc93c;
+  --color-teal: #2ec4b6;
+  --color-sky: #4da8f5;
+  --color-grape: #8467e8;
+  --color-berry: #ff8fab;
+  --color-leaf: #6fbf44;
+
+  --shadow-slab: 7px 7px 0 0 #2f2a3c;
+  --shadow-slab-sm: 4px 4px 0 0 #2f2a3c;
+  --shadow-slab-lg: 10px 10px 0 0 #2f2a3c;
+
+  --animate-drift: drift 26s ease-in-out infinite alternate;
+  --animate-drift-slow: drift 40s ease-in-out infinite alternate-reverse;
+  --animate-bob: bob 3.2s ease-in-out infinite;
+  --animate-wiggle: wiggle 0.5s ease-in-out;
+  --animate-marquee: marquee 32s linear infinite;
+}
+
+@keyframes drift {
+  from {
+    transform: translate3d(-4%, 0, 0) rotate(-2deg);
+  }
+  to {
+    transform: translate3d(6%, 3%, 0) rotate(2deg);
+  }
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-2.5deg);
+  }
+  75% {
+    transform: rotate(2.5deg);
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+}
+
+::selection {
+  background: var(--color-sun);
+  color: var(--color-ink);
+}
+
+/* Chunky kid button: solid slab shadow that "presses" on click */
+.btn-slab {
+  border: 3px solid var(--color-ink);
+  box-shadow: 5px 5px 0 0 var(--color-ink);
+  transition:
+    transform 120ms ease,
+    box-shadow 120ms ease;
+}
+.btn-slab:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 6px 6px 0 0 var(--color-ink);
+}
+.btn-slab:active {
+  transform: translate(3px, 3px);
+  box-shadow: 2px 2px 0 0 var(--color-ink);
+}
+
+.card-slab {
+  border: 3px solid var(--color-ink);
+  box-shadow: 7px 7px 0 0 var(--color-ink);
+}
+
+.card-slab-sm {
+  border: 3px solid var(--color-ink);
+  box-shadow: 4px 4px 0 0 var(--color-ink);
+}
+
+/* Candy dot pattern for hero sections */
+.dot-grid {
+  background-image: radial-gradient(rgba(47, 42, 60, 0.09) 1.6px, transparent 1.6px);
+  background-size: 26px 26px;
+}
+
+.confetti-dots {
+  background-image:
+    radial-gradient(circle at 10% 20%, #ff6b6b 0 9px, transparent 10px),
+    radial-gradient(circle at 85% 15%, #4da8f5 0 7px, transparent 8px),
+    radial-gradient(circle at 70% 80%, #ffc93c 0 10px, transparent 11px),
+    radial-gradient(circle at 25% 75%, #2ec4b6 0 8px, transparent 9px),
+    radial-gradient(circle at 45% 10%, #8467e8 0 6px, transparent 7px),
+    radial-gradient(circle at 60% 55%, #ff8fab 0 6px, transparent 7px);
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.text-outline {
+  -webkit-text-stroke: 2px var(--color-ink);
+  color: transparent;
+}
+
+/* Smooth focus rings for keyboard kids-at-heart */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 4px solid var(--color-sky);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
